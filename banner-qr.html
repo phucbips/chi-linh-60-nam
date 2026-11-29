@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In Poster QR A4 · Kỷ niệm 60 năm THPT Chí Linh</title>
+  <link rel="icon" href="public/logo-60-nam.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --ivory: #FAF8F5;
+      --bronze: #B48811;
+      --bronze-dark: #8A6A0E;
+      --ink: #111827;
+      --ink-soft: #374151;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #E5E7EB;
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Thanh điều khiển (ẩn khi in) */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .controls-info {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .controls-info strong { color: #F3E5AB; }
+    .btn-print {
+      padding: 12px 22px;
+      border: 2px solid #F3E5AB;
+      border-radius: 10px;
+      background: var(--bronze);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--bronze-dark); }
+
+    .sheets {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 48px;
+    }
+
+    /* Khổ A4 dọc chuẩn 210mm x 297mm */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--ivory);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      border: 1px solid #D1D5DB;
+    }
+
+    /* Viền kép trang trọng bên trong khổ A4 */
+    .a4-frame {
+      margin: 10mm;
+      flex: 1;
+      border: 2px solid var(--bronze);
+      border-radius: 6mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .poster-header {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 8mm 10mm 7mm;
+      border-bottom: 3px solid var(--bronze);
+    }
+
+    .poster-logo {
+      width: 34mm;
+      height: 34mm;
+      border-radius: 50%;
+      margin: 0 auto 3.5mm;
+      border: 2.5px solid #F3E5AB;
+      background: #fff;
+      display: block;
+      object-fit: cover;
+    }
+
+    .poster-kicker {
+      margin: 0;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F3E5AB;
+    }
+
+    .poster-school {
+      margin: 1.5mm 0 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .poster-years {
+      margin: 1.5mm 0 0;
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #F3E5AB;
+    }
+
+    .poster-body {
+      flex: 1;
+      padding: 7mm 12mm 6mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: var(--ivory);
+    }
+
+    .khoa-badge {
+      display: inline-block;
+      padding: 3.5mm 12mm;
+      border-radius: 999px;
+      background: var(--navy);
+      border: 2.5px solid var(--bronze);
+      color: #fff;
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .scan-call {
+      margin: 0;
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .qr-card {
+      background: #fff;
+      padding: 6mm;
+      border: 2.5px solid var(--bronze);
+      border-radius: 5mm;
+      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.08);
+    }
+
+    .qr-box svg {
+      display: block;
+      width: 78mm;
+      height: 78mm;
+    }
+
+    .qr-url {
+      margin: 3mm 0 0;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--ink-soft);
+      word-break: break-all;
+    }
+
+    .steps {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid #E5DEC9;
+      border-top: 3px solid var(--bronze);
+      border-radius: 4mm;
+      padding: 4.5mm 7mm;
+      text-align: left;
+    }
+
+    .steps-title {
+      margin: 0 0 2.5mm;
+      text-align: center;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .steps-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 2mm;
+      font-size: 12pt;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 6.5mm;
+      height: 6.5mm;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11pt;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-note {
+      margin: 0;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--bronze-dark);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .controls { display: none !important; }
+      .sheets {
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div class="controls-info">
+      <strong>2 Poster QR khổ A4 dọc</strong> (Trang 1: Khóa 3 · Trang 2: Khóa 4)<br />
+      Khi bấm In / Lưu PDF, hãy bật mục <strong>Đồ họa nền (Background graphics)</strong> để giữ màu Xanh Navy.
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">🖨 In hoặc Lưu PDF (2 trang A4)</button>
+  </div>
+
+  <div class="sheets" id="sheets"></div>
+
+  <script>
+    var BASE_URL = "https://chi-linh-60-nam.vercel.app/";
+    var POSTERS = [
+      { id: "khoa-3", label: "ẢNH KỶ NIỆM KHÓA 3", count: "11 ảnh" },
+      { id: "khoa-4", label: "ẢNH KỶ NIỆM KHÓA 4", count: "16 ảnh" }
+    ];
+
+    function makeQrSvg(url) {
+      var qr = qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+      return qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    }
+
+    var container = document.getElementById("sheets");
+    POSTERS.forEach(function (item) {
+      var fullUrl = BASE_URL + "#" + item.id;
+      var page = document.createElement("section");
+      page.className = "a4-page";
+      page.innerHTML =
+        '<div class="a4-frame">' +
+          '<header class="poster-header">' +
+            '<img class="poster-logo" src="public/logo-60-nam.jpg" alt="Logo 60 năm THPT Chí Linh" />' +
+            '<p class="poster-kicker">KỶ NIỆM 60 NĂM THÀNH LẬP</p>' +
+            '<h1 class="poster-school">TRƯỜNG THPT CHÍ LINH</h1>' +
+            '<p class="poster-years">1966 – 2026</p>' +
+          '</header>' +
+          '<div class="poster-body">' +
+            '<div class="khoa-badge">' + item.label + '</div>' +
+            '<p class="scan-call">Kính mời quý thầy cô và cựu học sinh<br />quét mã QR bên dưới để xem &amp; lưu ảnh về máy</p>' +
+            '<div class="qr-card">' +
+              '<div class="qr-box">' + makeQrSvg(fullUrl) + '</div>' +
+              '<p class="qr-url">' + fullUrl + '</p>' +
+            '</div>' +
+            '<div class="steps">' +
+              '<p class="steps-title">HƯỚNG DẪN XEM ẢNH TRÊN ĐIỆN THOẠI</p>' +
+              '<ol class="steps-list">' +
+                '<li><span class="step-num">1</span><span>Mở <strong>Camera</strong> (máy ảnh) hoặc ứng dụng <strong>Zalo</strong> trên điện thoại.</span></li>' +
+                '<li><span class="step-num">2</span><span>Đưa ống kính vào ô vuông <strong>Mã QR</strong> phía trên.</span></li>' +
+                '<li><span class="step-num">3</span><span>Chạm vào <strong>đường link hiện lên</strong> trên màn hình để xem ảnh.</span></li>' +
+              '</ol>' +
+            '</div>' +
+            '<p class="poster-note">Có sẵn nút “Chữ thật to” &amp; “Lưu ảnh về máy” rất dễ sử dụng</p>' +
+          '</div>' +
+        '</div>';
+      container.appendChild(page);
+    });
+  </script>
+</body>
+</html>
