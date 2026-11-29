@@ -173,24 +173,26 @@
 
     .qr-card {
       background: #fff;
-      padding: 6mm;
+      padding: 7mm;
       border: 2.5px solid var(--bronze);
       border-radius: 5mm;
       box-shadow: 0 4px 14px rgba(11, 25, 44, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+    }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .qr-box svg {
       display: block;
       width: 78mm;
       height: 78mm;
-    }
-
-    .qr-url {
-      margin: 3mm 0 0;
-      font-size: 10.5pt;
-      font-weight: 600;
-      color: var(--ink-soft);
-      word-break: break-all;
     }
 
     .steps {
@@ -317,7 +319,6 @@
             '<p class="scan-call">Kính mời quý thầy cô và cựu học sinh<br />quét mã QR bên dưới để xem &amp; lưu ảnh về máy</p>' +
             '<div class="qr-card">' +
               '<div class="qr-box">' + makeQrSvg(fullUrl) + '</div>' +
-              '<p class="qr-url">' + fullUrl + '</p>' +
             '</div>' +
             '<div class="steps">' +
               '<p class="steps-title">HƯỚNG DẪN XEM ẢNH TRÊN ĐIỆN THOẠI</p>' +
