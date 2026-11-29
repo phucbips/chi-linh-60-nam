@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B192C" />
+  <title>Kỷ niệm 60 năm thành lập Trường THPT Chí Linh (1966 – 2026)</title>
+  <meta name="description" content="Triển lãm ảnh kỷ niệm 60 năm thành lập Trường THPT Chí Linh (1966 – 2026)." />
+  <link rel="icon" href="public/logo-60-nam.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Áp dụng cỡ chữ đã lưu ngay lập tức để không bị nháy
+    try { if (localStorage.getItem("fontSize") === "large") document.documentElement.classList.add("chu-to"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Thanh công cụ cỡ chữ (luôn ở trên cùng) -->
+  <div class="toolbar" role="toolbar" aria-label="Chọn cỡ chữ">
+    <div class="toolbar-inner">
+      <span class="toolbar-label">Cỡ chữ:</span>
+      <button type="button" class="btn-size" data-size="normal" aria-pressed="true">
+        <span class="size-icon" aria-hidden="true">A</span> Chữ vừa
+      </button>
+      <button type="button" class="btn-size" data-size="large" aria-pressed="false">
+        <span class="size-icon size-icon-lg" aria-hidden="true">A+</span> Chữ thật to
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- MÀN HÌNH CHÀO: CHỌN KHÓA -->
+    <section id="welcome" class="screen" hidden>
+      <header class="hero">
+        <img class="hero-logo" id="heroLogo" alt="Logo kỷ niệm 60 năm Trường THPT Chí Linh" width="1024" height="1024" />
+        <h1 class="hero-title">
+          <span id="siteTitle"></span>
+          <span class="hero-school" id="siteSchool"></span>
+        </h1>
+        <p class="hero-years" id="siteYears"></p>
+        <div class="divider" aria-hidden="true"><span>◆</span></div>
+        <p class="hero-greeting" id="siteGreeting"></p>
+      </header>
+
+      <div class="choose">
+        <h2 class="choose-title">Kính mời quý vị chọn khóa của mình</h2>
+        <div class="choose-list" id="khoaButtons"></div>
+      </div>
+    </section>
+
+    <!-- TRANG ẢNH CỦA KHÓA -->
+    <section id="gallery" class="screen" hidden>
+      <div class="gallery-head">
+        <img class="gallery-logo" id="galleryLogo" alt="" width="1024" height="1024" />
+        <div>
+          <p class="gallery-kicker">Kỷ niệm 60 năm THPT Chí Linh</p>
+          <h1 class="gallery-title" id="galleryTitle"></h1>
+          <p class="gallery-count" id="galleryCount"></p>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-block" id="btnChangeKhoa">
+        <span aria-hidden="true">⇄</span> Chọn khóa khác
+      </button>
+
+      <ol class="photo-list" id="photoList"></ol>
+
+      <div class="gallery-end" id="galleryEnd"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="divider" aria-hidden="true"><span>◆</span></div>
+    <p><strong>Trường THPT Chí Linh</strong></p>
+    <p>1966 – 2026 · Hành trình 60 năm</p>
+  </footer>
+
+  <button type="button" class="btn-top" id="btnTop" hidden aria-label="Lên đầu trang">
+    <span aria-hidden="true">↑</span> Lên đầu trang
+  </button>
+
+  <!-- XEM ẢNH PHÓNG TO -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+    <div class="lb-top">
+      <p class="lb-counter" id="lbCounter"></p>
+      <button type="button" class="lb-close" id="lbClose">Đóng lại <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImage" alt="" />
+    </div>
+    <p class="lb-caption" id="lbCaption" hidden></p>
+    <div class="lb-bottom">
+      <button type="button" class="lb-nav" id="lbPrev"><span aria-hidden="true">←</span> Ảnh trước</button>
+      <button type="button" class="lb-nav" id="lbNext">Ảnh sau <span aria-hidden="true">→</span></button>
+      <a class="lb-save" id="lbSave" href="#" download><span aria-hidden="true">⬇</span> Lưu ảnh này về máy</a>
+    </div>
+  </div>
+
+  <!-- HƯỚNG DẪN LƯU ẢNH TRÊN IPHONE -->
+  <div class="ios-tip" id="iosTip" role="dialog" aria-modal="true" aria-labelledby="iosTipTitle" hidden>
+    <div class="ios-tip-box">
+      <h2 id="iosTipTitle">Cách lưu ảnh trên iPhone</h2>
+      <img id="iosTipImage" alt="Ảnh cần lưu" />
+      <p><strong>Chạm và giữ ngón tay</strong> lên bức ảnh phía trên khoảng 1 giây, sau đó chọn <strong>“Lưu vào Ảnh”</strong>.</p>
+      <button type="button" class="btn btn-primary btn-block" id="iosTipClose">Đã hiểu, đóng lại</button>
+    </div>
+  </div>
+
+  <script src="photosData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
