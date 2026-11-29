@@ -24,7 +24,7 @@ window.KHOA_LIST = [
   {
     id: "khoa-3",
     label: "Khóa 3",
-    years: "", // Ví dụ: "1968 – 1971" (để trống thì không hiển thị)
+    years: "1968 – 1971",
     photos: [
       { src: "public/photos/khoa-3/IMG_9432.JPG", caption: "" },
       { src: "public/photos/khoa-3/IMG_9433.JPG", caption: "" },
@@ -42,7 +42,7 @@ window.KHOA_LIST = [
   {
     id: "khoa-4",
     label: "Khóa 4",
-    years: "",
+    years: "1969 – 1972",
     photos: [
       { src: "public/photos/khoa-4/IMG_9416.JPG", caption: "" },
       { src: "public/photos/khoa-4/IMG_9417.JPG", caption: "" },

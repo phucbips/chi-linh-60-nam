@@ -154,13 +154,23 @@
     .khoa-badge {
       display: inline-block;
       padding: 3.5mm 12mm;
-      border-radius: 999px;
+      border-radius: 6mm;
       background: var(--navy);
       border: 2.5px solid var(--bronze);
       color: #fff;
-      font-size: 24pt;
+      font-size: 22pt;
       font-weight: 800;
       letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+
+    .khoa-years {
+      display: block;
+      margin-top: 1mm;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #F3E5AB;
+      letter-spacing: 0.06em;
     }
 
     .scan-call {
@@ -290,8 +300,8 @@
   <script>
     var BASE_URL = "https://chi-linh-60-nam.vercel.app/";
     var POSTERS = [
-      { id: "khoa-3", label: "ẢNH KỶ NIỆM KHÓA 3", count: "11 ảnh" },
-      { id: "khoa-4", label: "ẢNH KỶ NIỆM KHÓA 4", count: "16 ảnh" }
+      { id: "khoa-3", label: "ẢNH KỶ NIỆM KHÓA 3", years: "Niên khóa 1968 – 1971" },
+      { id: "khoa-4", label: "ẢNH KỶ NIỆM KHÓA 4", years: "Niên khóa 1969 – 1972" }
     ];
 
     function makeQrSvg(url) {
@@ -315,7 +325,7 @@
             '<p class="poster-years">1966 – 2026</p>' +
           '</header>' +
           '<div class="poster-body">' +
-            '<div class="khoa-badge">' + item.label + '</div>' +
+            '<div class="khoa-badge">' + item.label + '<span class="khoa-years">' + item.years + '</span></div>' +
             '<p class="scan-call">Kính mời quý thầy cô và cựu học sinh<br />quét mã QR bên dưới để xem &amp; lưu ảnh về máy</p>' +
             '<div class="qr-card">' +
               '<div class="qr-box">' + makeQrSvg(fullUrl) + '</div>' +
